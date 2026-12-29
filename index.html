@@ -1,10 +1,154 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panegirici</title>
-<style>body{max-width:48em;margin:2em auto;padding:0 1em;font:1rem/1.5 sans-serif}pre{white-space:pre-wrap;font:inherit}</style>
-</head><body><h1>Panegirici</h1>
-<pre>1 Bisogna essere appeal verso il customer
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>panegirici · il pane quotidiano del management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+/* Ispirazione: Figma + Miro da awesome-design-md (blocchi tipo post-it, pill scure, un solo accento),
+   in versione forno: inchiostro marrone crosta, sfondi farina/mollica/grano. */
+:root{
+  --ink:#2b1a0d; --paper:#fffaf2; --magenta:#c0631f; --yellow:#f2c94c;
+  --bg:#f3e2c3;
+  --font:"Bricolage Grotesque",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --spring:cubic-bezier(.2,1.4,.35,1); --swift:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.wipe{position:fixed;inset:0;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#fx > *{position:absolute;will-change:transform}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;font-size:24px;display:inline-block;transition:transform .5s var(--spring)}
+.logo:hover i{transform:rotate(-25deg) scale(1.25)}
+.logo small{font-weight:500;font-size:14px;letter-spacing:0;opacity:.55;margin-left:6px}
+@media (max-width:640px){.logo small{display:none}}
+.pills{display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.pill{height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+#eggs.pop{animation:pop .6s var(--spring)}
+@keyframes pop{40%{transform:scale(1.35) rotate(-6deg);background:var(--magenta);color:#fff}}
+
+/* stage */
+.stage{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:96px 6vw 150px;cursor:pointer;user-select:none}
+#q{position:relative;margin:0;max-width:min(1250px,92vw);font-weight:750;letter-spacing:-.035em;line-height:1.02;text-wrap:balance;
+   font-size:calc(var(--k,1) * clamp(28px, min(7.4vw, 12vh), 128px));transform-origin:50% 60%;will-change:transform}
+#q .w{display:inline-block;white-space:pre}
+#q .t{transition:background-size 1s var(--swift)}
+#q.hl .t{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+#q:not(.hl) .t{background:linear-gradient(transparent 58%,var(--yellow) 58%) no-repeat 0 0/0% 100%}
+#q.rainbow .t{background:linear-gradient(90deg,#ff3d8b,#ff9f1c,#ffd02f,#2ee59d,#3d9bff,#a26bff,#ff3d8b) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 2s linear infinite}
+@keyframes rb{to{background-position:200% 0}}
+#q.glitch{text-shadow:-4px 0 #ff3d8b,4px 0 #00e5ff}
+.num{position:fixed;left:-.06em;bottom:-.22em;z-index:1;font-weight:800;letter-spacing:-.06em;font-size:clamp(140px,26vw,380px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.1);pointer-events:none;font-variant-numeric:tabular-nums}
+
+/* sticker */
+.sticker{position:absolute;right:-.6em;top:-.9em;width:2.2em;height:2.2em;border-radius:50%;background:#e5231b;color:#fff;display:grid;place-items:center;font-size:clamp(18px,2.6vw,34px);font-weight:800;transform:rotate(14deg);box-shadow:0 6px 0 rgba(0,0,0,.2);letter-spacing:0}
+
+/* controls */
+.dock{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;gap:10px;align-items:center}
+.grp{display:flex;background:var(--ink);border-radius:999px;padding:6px;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.b{width:52px;height:52px;border-radius:999px;display:grid;place-items:center;color:#fff;transition:transform .35s var(--spring),background .2s}
+.b:hover{background:rgba(255,255,255,.14);transform:scale(1.08)}
+.b:active{transform:scale(.88)}
+.b svg{width:22px;height:22px}
+.b.round{background:var(--paper);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.b.round:hover{background:var(--paper);transform:scale(1.1) rotate(-6deg)}
+.b.on{background:var(--magenta);color:#fff}
+.bar{position:fixed;left:0;bottom:0;height:5px;background:var(--ink);z-index:6;transition:width .6s var(--swift)}
+.hint{position:fixed;right:28px;bottom:110px;z-index:6;background:var(--yellow);padding:10px 14px;font-weight:700;font-size:15px;transform:rotate(4deg);box-shadow:0 6px 0 rgba(0,0,0,.15);transition:opacity .5s,transform .5s var(--spring)}
+.hint.gone{opacity:0;transform:rotate(14deg) scale(.6);pointer-events:none}
+kbd{font:inherit;border:2px solid;border-radius:6px;padding:0 5px}
+
+/* toast */
+#toast{position:fixed;top:20px;left:50%;z-index:9;transform:translate(-50%,-120%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .5s var(--spring)}
+#toast.on{transform:translate(-50%,0)}
+
+/* overlay effects */
+.spot{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent 0 130px,rgba(0,0,0,.9) 240px);transition:opacity .6s}
+.pipe{left:-5vw;right:-5vw;top:calc(50% + 22vh);height:64px;border-block:5px solid var(--ink);background:rgba(255,255,255,.5);overflow:hidden;display:flex;align-items:center;border-radius:0}
+.pipe span{font:700 28px/1 ui-monospace,Menlo,monospace;white-space:nowrap;letter-spacing:.2em}
+.ring{left:50%;top:50%;width:140px;height:140px;margin:-70px;border:3px solid var(--ink);border-radius:50%}
+
+/* archive */
+#arch{position:fixed;inset:0;z-index:8;background:var(--paper);transform:translateY(102%);transition:transform .7s var(--swift);display:flex;flex-direction:column}
+#arch.open{transform:none}
+.ah{display:flex;gap:12px;align-items:center;padding:20px 24px}
+.ah input{flex:1;height:56px;border-radius:999px;border:3px solid var(--ink);padding:0 24px;font:600 20px var(--font);outline:none;min-width:0}
+.ah input:focus{box-shadow:0 0 0 4px var(--yellow)}
+.ah .b{background:var(--ink)}
+#grid{flex:1;overflow:auto;padding:8px 24px 48px;columns:4 260px;column-gap:14px}
+.card{display:block;width:100%;text-align:left;break-inside:avoid;margin:0 0 14px;padding:16px 18px 18px;border-radius:22px;font-weight:550;font-size:18px;line-height:1.25;letter-spacing:-.01em;transition:transform .35s var(--spring);animation:cin .5s var(--spring) backwards;animation-delay:calc(var(--i,0) * 18ms)}
+.card:hover{transform:rotate(-1.5deg) scale(1.03)}
+.card small{display:flex;justify-content:space-between;font-weight:700;font-size:13px;opacity:.55;margin-bottom:6px;font-variant-numeric:tabular-nums}
+@keyframes cin{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.none{column-span:all;text-align:center;font-weight:700;font-size:22px;padding:60px 0}
+
+@media (max-width:640px){
+  .top{padding:14px 16px}
+  .pill{height:32px;font-size:14px;padding:0 11px}
+  .stage{padding:80px 22px 140px}
+  #q{font-size:calc(var(--k,1) * clamp(26px, 9.5vw, 60px))}
+  .b{width:46px;height:46px}
+  .hint{display:none}
+  #grid{padding:8px 14px 40px;columns:2 150px;column-gap:10px}
+  .card{font-size:15px;padding:12px 14px;border-radius:18px;margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <button class="logo" id="logo" aria-label="Frase a caso"><i aria-hidden="true">🥖</i>panegirici<small>il pane quotidiano del management</small></button>
+  <div class="pills">
+    <span class="pill" id="eggs" title="Easter egg sfornati">🥐 <b id="ec">0</b>/<span id="et"></span></span>
+    <span class="pill" id="pos" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="num" id="num" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+  <blockquote id="q" aria-live="polite"></blockquote>
+</main>
+
+<div id="fx" aria-hidden="true"></div>
+
+<nav class="dock" aria-label="Controlli">
+  <button class="b round" id="arc" aria-label="Tutte le frasi (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></button>
+  <div class="grp">
+    <button class="b" id="prev" aria-label="Precedente (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="b" id="rnd" aria-label="A caso (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></button>
+    <button class="b" id="next" aria-label="Successiva (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <button class="b round" id="say" aria-label="Ascolta (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+  <button class="b round" id="cp" aria-label="Copia (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+</nav>
+<div class="bar" id="bar"></div>
+<div class="hint" id="hint"><kbd>←</kbd> <kbd>→</kbd> o tocca la frase</div>
+
+<section id="arch" aria-label="Tutte le frasi" aria-hidden="true">
+  <div class="ah">
+    <input id="s" type="search" placeholder="cerca… customer, pillar, cash" autocomplete="off" aria-label="Cerca">
+    <button class="b" id="cls" aria-label="Chiudi (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<div id="toast" role="status"></div>
+
+<!-- Testo originale, incorporato senza modifiche. Se la pagina è servita via http viene letto direttamente il .txt. -->
+<script type="text/plain" id="raw">1 Bisogna essere appeal verso il customer
 2 ..e fare market pushing
 3 Ora siamo solo bit pipe
 4 ..se diamo for granted questa cosa…
@@ -36,17 +180,17 @@
 30 Non ci possono essere overlaps
 31 Opportunita’ di consolidation
 32 Vogliono dare un po’ di speed up..
-33 E&#x27; il momento di fare il deployment...
-34 Poi e&#x27; arrivata una sorta di disrupting tecnology..
-35 La new ease (l&#x27;ha pronunciata cosi&#x27;) life..
+33 E' il momento di fare il deployment...
+34 Poi e' arrivata una sorta di disrupting tecnology..
+35 La new ease (l'ha pronunciata cosi') life..
 36 Sono tougher times...
 37 Noi dobbiamo metterci in intimacy con il customer..
 38 I quadranti o gli enablers che ci portano a questa posizione..
-39 Dove non andiamo bene e&#x27; sullo spending della fonia...
-40 Quando potro&#x27; andare alla board di R&amp;D e presentare dei dati all green dei nostri cruscotti..
-41 Siamo un po&#x27; crossover con i colleghi di una sede estera.
+39 Dove non andiamo bene e' sullo spending della fonia...
+40 Quando potro' andare alla board di R&D e presentare dei dati all green dei nostri cruscotti..
+41 Siamo un po' crossover con i colleghi di una sede estera.
 42 Sicuramente troveremo un progetto non sponsorizzato, non highlighted..
-43 ..se non i ritardi sulle delivere o sulla qualita&#x27;..
+43 ..se non i ritardi sulle delivere o sulla qualita'..
 44 Vorrei fare un recap della situazione...
 45 Le expectations per i vari siti..
 46 Le revenue della telefonia..
@@ -67,18 +211,18 @@
 61 Tagliare sui real estate  (leggesi  “esteit”)
 62 Lavorare per fare il first time run...
 63 L’errore slippa e scivola fino alla fine
-64 Le community vacation.. e questo e&#x27; stato un nostro stretch..  
+64 Le community vacation.. e questo e' stato un nostro stretch..  
 65 Trasbordare i rossi fino al verde, se non addirittura verde stretch  (ancora applausi a scena aperta !!!!)
 66 Noi che siamo self evaluation
 67 Non abbiamo avuto un asset vita natural durante...
 68 Avendo avuto un tax credit
 69 Insistere sulla community vacation
 70 La responsiveness sulla maintenance e’ importante.    (siiii !!!)
-71 La sede estera sta facendo un grosso ramp up sulla test automation e quant&#x27;altro..
+71 La sede estera sta facendo un grosso ramp up sulla test automation e quant'altro..
 72 Fare queste capability analisys
 73 Bene, siamo rush finale.
 74 Nella diversity dobbiamo avere qualcuno che ci da’ una mano
-75 Dobbiamo uscire dal nostro guscio di essere troppo local, ma piu&#x27; global
+75 Dobbiamo uscire dal nostro guscio di essere troppo local, ma piu' global
 76 C’abbiamo il challenge di trasferire una sede
 77 Devo stare attento a non farmi escalation da solo   (un uragano di applausi  !!!)
 78 Per migliorare la nostra working life
@@ -88,10 +232,10 @@
 82 Le sinergie all’interno dei vari hand over
 83 Non facciamo outsourcing del nostro pensiero  
 84 Questo e’ lo statement ufficiale
-85 Invece della carne alla pizzaiola mi faro&#x27; la frittata di maccheroni (?).
-86 Pensare di avere una hidden agenda non puo&#x27; essere vincente..
+85 Invece della carne alla pizzaiola mi faro' la frittata di maccheroni (?).
+86 Pensare di avere una hidden agenda non puo' essere vincente..
 87 Mi servirebbe sapere dal bottom up cosa ne pensa.      
-88 L&#x27;assumption e&#x27; che non possiamo crescere nell&#x27;headcount.   (Il pubblico e’ in delirio  !!)
+88 L'assumption e' che non possiamo crescere nell'headcount.   (Il pubblico e’ in delirio  !!)
 89 Avere una visibilita’ temporary
 90 Avere dei short time assignment
 91 La capacita’ di fare restoring e resuming dei progetti
@@ -130,21 +274,21 @@
 124 Il resto e’ un reshuffling interno..
 125 E i punti di contatto li facciamo cadere in verticale sulle colonne…
 126 E’ un po’ come andare contro la storia
-127 A mo&#x27; di milestone in the middle of the year..
+127 A mo' di milestone in the middle of the year..
 128 Il cascading delle informazioni.. 
 129 Ci sono degli environment dove verranno messi i vari feedback. 
-130 Non e&#x27; detto che sia un telefonino, e&#x27; una device !! 
+130 Non e' detto che sia un telefonino, e' una device !! 
 131 Si parla di connetività over the top !
 132 Non è più collegare le persone, ma è connecting device..
-133 Certi servizi in alcuni paesi sono piu&#x27; appeal. 
+133 Certi servizi in alcuni paesi sono piu' appeal. 
 134 Il mondo va mobile (mobail), il mondo va over the top !
 135 Basta guardare i subscribe. 
 136 La configuration responsiveness della rete 
-137 Facciamo la regulatory solution dopo l&#x27;intercept!
+137 Facciamo la regulatory solution dopo l'intercept!
 138 Il fatto di essere anywhere, any time, 24 ore su 24
 139 Probabilmente non c’ha una tasca connessa col filo, c’ha una tasca che gira…
 140 Ti crea dei format che sono plugged in nella rete
-141 Se non vogliamo essere solo pipe provider che in realta&#x27; non siamo(!)
+141 Se non vogliamo essere solo pipe provider che in realta' non siamo(!)
 142 Con queste engadgement practises
 143 Quello che genera revenue saranno le device
 144 Non siamo dei leaders, siamo dei followers !!!
@@ -153,7 +297,7 @@
 147 Con organizzazioni che sono molto più slim dal punto di vista decisionale
 148 Se guardiamo il mercato, come message taken.. 
 149 E sta facendo filling the gap. 
-150 E&#x27; importante across year over year
+150 E' importante across year over year
 151 Bene, adesso abbiamo le iniezioni di “support people and communities”
 152 Ma i value non sono cambiati
 153 3 sono i pillars sui quali concentrarci..
@@ -162,13 +306,13 @@
 156 Ci sono poi dei dettagli che fanno parte dei pillar
 157 Abbiamo questi 4 corner of value(? incerto) sulla strategia.. 
 158 Devi trovare un  modus lavorandi! 
-159 Quando devi mettere assieme una rete e&#x27; un nightmare!
+159 Quando devi mettere assieme una rete e' un nightmare!
 160  Diamo for granted che [azienda] è world-wide
 161 Devo  essere customer first. Fare customer intimicy.
 162 La strategia anche qui potrebbe essere fluffy o eterea.
 163 Noi stiamo avendo un booming sulle VPLS
 164 Non mi sono voluto de-lungare.
-165 Dobbiamo renderci piu&#x27; appeal all&#x27;interno della [azienda]. 
+165 Dobbiamo renderci piu' appeal all'interno della [azienda]. 
 166 4 erano le nostre keep priority focus area
 167  Nel mercato di riferimento sappiamo che è flat.
 168 Si andava a scartabellare chi era l’ultimo state of the art technology leader.
@@ -189,7 +333,7 @@
 183 Cose che hanno raggiunto un asset, un engine (ehh?) 
 184 Dopo faccio la famosa lista, il famoso rainbow come lo chiamo io..
 185 Continueremo a vedere come spendere meno sulle nostre premises.
-186 Se non l&#x27;abbiamo ancora fatti..e allora qua e&#x27; uno start with the team, involve managers, involve leadership ! 
+186 Se non l'abbiamo ancora fatti..e allora qua e' uno start with the team, involve managers, involve leadership ! 
 187 Vi esorto ad andarli a vedere nella web.
 188 Quello che ci deve dare continuità è il development delle people.
 189 Vogliamo essere driver del nostro destino. E’ il nostro rainbow
@@ -202,28 +346,28 @@
 196 Challenges ne abbiamo un po’.
 197 Cerco di non essere “fare” ( feir)…..ma la responsiveness è essenziale.
 198 La test automation, il self generation code..(bello!) 
-199 Abbiamo la capacita&#x27; di assorbire la capacita&#x27; 
-200 Sulla qualita&#x27; non mi voglio dilungare altro.. 
-201 Non c&#x27;e mancanza di competenze, c&#x27;e uno slack di understanding. 
-202 La situazione gia&#x27; era buona, ma l&#x27;ha subliminata! 
+199 Abbiamo la capacita' di assorbire la capacita' 
+200 Sulla qualita' non mi voglio dilungare altro.. 
+201 Non c'e mancanza di competenze, c'e uno slack di understanding. 
+202 La situazione gia' era buona, ma l'ha subliminata! 
 203 Una smooth migration 
 204 Dovremmo stare in una situazione abbastanza comfortable. 
-205 Non buttiamo l&#x27;acqua sporca con tutto il bambino. 
+205 Non buttiamo l'acqua sporca con tutto il bambino. 
 206 Quando sei incudine statti, quando sei martello batti!
 207 Era quella capability versus allocation che caratterizza one-to-one [azienda] nel paese di riferimento.
 208 Prendiamo anche noi un po’ di market share.
 209 A seguito di questo riposizionamento dell’ownership del business.
 210 Ci sono delle regioni che sono ahead of schedule, altre che sono behind of schedule in termini di governance model.. 
-211 Non e&#x27; solo quello che ha girato i salsicciotti! 
-212 Una volta che glielo spieghi e fai un po&#x27; di education 
-213 Che e&#x27; ancora piu&#x27; eager (leggi iggher) di me
+211 Non e' solo quello che ha girato i salsicciotti! 
+212 Una volta che glielo spieghi e fai un po' di education 
+213 Che e' ancora piu' eager (leggi iggher) di me
 214 Non si sentono più fitting in quella posizione.
-215 Non sempre la persona che fa il consulente e&#x27; willing to..
+215 Non sempre la persona che fa il consulente e' willing to..
 216 Non chiamiamolo consulente, per noi è work force che non possiamo mettere con l’asset.
 217 Vuoi perché ho fatto un’insourcing  di young engineers…
 218 E’ “start with the team”.
 219 Ci può essere la persona più skill e meno skill..
-220 Nell&#x27;attivita&#x27; del core no core make no make
+220 Nell'attivita' del core no core make no make
 221 Dovrei cercare di essere sempre sotto-staffato rispetto alla capacità…
 222 Ci rivediamo in questo setup, e faremo il re-cap…
 223 stay tuned, stay connected…. 
@@ -366,7 +510,7 @@
 361 Un pillar forte per quanto riguarda gli investimenti che fanno cash
 362 Non puoi essere driver senza cash (!)
 363 Questi temi che possono sembrare fluffy hanno la loro importanza
-364 L&#x27;ultima slide che e&#x27; una sorta di take away..
+364 L'ultima slide che e' una sorta di take away..
 365 La tradizione avanza, il futuro è la tradizione..
 366 Ho fatto matching di quelle che erano le competenze
 367 Penetrazione del mercato in intimacy col customer (questa e’ da bollino rosso)
@@ -391,4 +535,267 @@
 386 Io sono loyal ma non vuol dire che non debba essere critico 
 387 Non ne vedo nel radar screening 
 388 [azienda] è impegnata nelle hard utilities e nelle verticals
-</pre></body></html>
+</script>
+
+<script>
+(async () => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* farina, mollica, crosta, burro, grano, sesamo, frolla, segale chiara */
+const PALETTE = ["#f6efe3","#f3e2c3","#eec48a","#ffe9a8","#f2d16b","#e8d5b0","#fbe3c8","#e3c9a6"];
+const pad = n => String(n).padStart(3,"0");
+const rand = (a,b) => a + Math.random()*(b-a);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const store = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+
+/* ---------- dati: il .txt è la fonte, letto così com'è ---------- */
+let raw = $("raw").textContent;
+if (location.protocol.startsWith("http")) {
+  try { const r = await fetch("Panegirici_anonimizzati.txt",{cache:"no-store"}); if (r.ok) raw = await r.text(); } catch {}
+}
+const Q = raw.split(/\r?\n/).map(l => l.match(/^(\d+) (.*)$/)).filter(Boolean).map(m => ({ n:+m[1], t:m[2] }));
+const L = Q.length;
+
+/* ---------- elementi ---------- */
+const q=$("q"), fx=$("fx"), stage=$("stage");
+let idx = 0, token = 0, extras = [];
+const seen = new Set(store.get("pg-seen",[]));
+const found = new Set(store.get("pg-eggs",[]));
+
+/* ---------- helpers animazione ---------- */
+const anim = (el,k,o) => reduce ? {finished:Promise.resolve()} : el.animate(k,o);
+const words = () => [...q.querySelectorAll(".w")];
+const later = (ms,fn) => { const t=token; setTimeout(()=>{ if(t===token) fn(); },ms); };
+function spawn(html, css){ const e=document.createElement("div"); e.innerHTML=html; Object.assign(e.style,css); fx.appendChild(e); return e; }
+function rain(emo, n=26, {size=[28,60],dur=[1800,3400]}={}){
+  for(let i=0;i<n;i++){
+    const e=spawn(pick(emo),{left:rand(-2,98)+"vw",top:"-12vh",fontSize:rand(...size)+"px"});
+    anim(e,[{transform:`translateY(0) rotate(${rand(-40,40)}deg)`},{transform:`translateY(130vh) rotate(${rand(-360,360)}deg)`}],
+      {duration:rand(...dur),delay:rand(0,700),easing:"cubic-bezier(.4,0,.8,.6)",fill:"backwards"}).finished.then(()=>e.remove());
+  }
+}
+function burst(emo, n=28){
+  const r=q.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  for(let i=0;i<n;i++){
+    const a=rand(0,Math.PI*2), d=rand(160,Math.max(innerWidth,innerHeight)*.6);
+    const e=spawn(pick(emo),{left:cx+"px",top:cy+"px",fontSize:rand(26,56)+"px",marginLeft:"-.5em",marginTop:"-.5em"});
+    anim(e,[{transform:"translate(0,0) scale(.2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1) rotate(${rand(-90,90)}deg)`,opacity:1,offset:.7},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+120}px) scale(.8)`,opacity:0}],
+      {duration:rand(1200,1900),easing:"cubic-bezier(.1,.8,.3,1)"}).finished.then(()=>e.remove());
+  }
+}
+function drift(emo, n=6, {y=[15,80],dur=[3500,6000],size=[40,80],queue=false,dir=1}={}){
+  const yy=rand(...y);
+  for(let i=0;i<n;i++){
+    const e=spawn(pick(emo),{top:(queue?yy:rand(...y))+"vh",left:0,fontSize:(queue?56:rand(...size))+"px"});
+    const from=dir>0?"-15vw":"110vw", to=dir>0?"115vw":"-20vw";
+    anim(e,[{transform:`translateX(${from}) translateY(0)`},{transform:`translateX(${to}) translateY(${queue?0:rand(-40,40)}px)`}],
+      {duration:queue?4200:rand(...dur),delay:queue?i*260:rand(0,1200),easing:"linear",fill:"backwards"}).finished.then(()=>e.remove());
+    if(queue) anim(e,[{marginTop:"0"},{marginTop:"-14px"},{marginTop:"0"}],{duration:300,iterations:20,delay:i*260});
+  }
+}
+function big(emo, ms=1600){
+  const e=spawn(emo,{left:"50%",top:"50%",fontSize:"min(34vw,280px)",marginLeft:"-.5em",marginTop:"-.6em",lineHeight:1});
+  anim(e,[{transform:"scale(0) rotate(-30deg)",opacity:0},{transform:"scale(1.15) rotate(6deg)",opacity:1,offset:.25},{transform:"scale(1)",opacity:1,offset:.8},{transform:"scale(1.4)",opacity:0}],{duration:ms,easing:"ease-out"}).finished.then(()=>e.remove());
+}
+function overlay(cls, ms){ const e=document.createElement("div"); e.className=cls; document.body.appendChild(e); extras.push(e); later(ms,()=>{ e.style.opacity=0; setTimeout(()=>e.remove(),700); }); return e; }
+
+/* ---------- easter egg legati alle frasi ---------- */
+const EGGS = [
+  ["applausi", /applaus/i, () => { burst(["👏","👏","🙌","✨"],34); anim(q,[{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)"}],{duration:260,iterations:4}); }],
+  ["bit pipe", /\bpipe\b/i, () => { const e=spawn(`<span>${"0110 1001 0011 1010 ".repeat(14)}</span>`,{}); e.className="pipe";
+      anim(e,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:3200}).finished.then(()=>e.remove());
+      anim(e.firstChild,[{transform:"translateX(0)"},{transform:"translateX(-60%)"}],{duration:3200,easing:"linear"}); }],
+  ["tougher times", /tougher times/i, () => { anim(document.body,[{filter:"grayscale(0)"},{filter:"grayscale(1) contrast(1.3)",offset:.15},{filter:"grayscale(1) contrast(1.3)",offset:.8},{filter:"grayscale(0)"}],{duration:2400});
+      anim(q,[0,-14,12,-10,8,-5,3,0].map(x=>({transform:`translateX(${x}px)`})),{duration:600,delay:200}); }],
+  ["cash cow", /cash cow/i, () => rain(["🐄","🐄","💸","💰"],28)],
+  ["cash", /\bcash(ing)?\b(?! cow)|money talks/i, () => rain(["💸","🥖","💰","🍞","🤑"],34)],
+  ["flat", /\bflat(ish)?\b/i, () => anim(q,[{transform:"scaleY(1)"},{transform:"scaleY(.08) scaleX(1.1)",offset:.35},{transform:"scaleY(.08) scaleX(1.1)",offset:.7},{transform:"scaleY(1)"}],{duration:1800,easing:"cubic-bezier(.5,0,.3,1.4)"})],
+  ["speed up", /speed up|up to speed|shift veloce/i, () => anim(q,[{transform:"none"},{transform:"translateX(-4vw) skewX(12deg)",offset:.2},{transform:"translateX(130vw) skewX(-30deg)",offset:.45},{transform:"translateX(-130vw) skewX(-30deg)",offset:.46},{transform:"none"}],{duration:1300,easing:"ease-in-out"})],
+  ["spot light", /spot light|one man show/i, () => { const e=overlay("spot",4200); const mv=ev=>{e.style.setProperty("--mx",ev.clientX+"px");e.style.setProperty("--my",ev.clientY+"px")}; addEventListener("pointermove",mv); setTimeout(()=>removeEventListener("pointermove",mv),5000); }],
+  ["silent period", /silent period/i, () => { anim(q,[{opacity:1},{opacity:0,offset:.15},{opacity:0,offset:.85},{opacity:1}],{duration:2600}); later(300,()=>big("🤫",2000)); }],
+  ["rest in peace", /rest in peace/i, () => { words().forEach((w,i)=>anim(w,[{transform:"none"},{transform:`translateY(70vh) rotate(${rand(-80,80)}deg)`,offset:.45},{transform:`translateY(70vh) rotate(${rand(-80,80)}deg)`,offset:.7},{transform:"none"}],{duration:2600,delay:i*60,easing:"cubic-bezier(.5,0,.5,1)"})); later(700,()=>big("🪦",1600)); }],
+  ["tiger team", /tiger team/i, () => { rain(["🐯","🐅","🐯"],22); later(200,()=>big("🐯",1400)); }],
+  ["rainbow", /rainbow/i, () => q.classList.add("rainbow")],
+  ["cloud", /\bcloud/i, () => drift(["☁️","☁️","⛅"],9,{y:[8,60],size:[60,140]})],
+  ["fantascienza", /fantascienza/i, () => { drift(["🚀"],3,{y:[10,80],dur:[1400,2200]}); drift(["🛸"],2,{y:[10,40],dur:[2500,3500],dir:-1}); }],
+  ["salsicciotti", /salsicciotti/i, () => rain(["🌭"],3,{size:[110,160],dur:[2400,3000]})],
+  ["booming", /booming/i, () => { burst(["💥","🥐","🔥"],22); anim(q,[{transform:"scale(1)"},{transform:"scale(1.3)",offset:.2},{transform:"scale(.95)",offset:.5},{transform:"scale(1)"}],{duration:900,easing:"cubic-bezier(.2,1.6,.4,1)"}); }],
+  ["surfing", /surfing/i, () => { words().forEach((w,i)=>anim(w,[{transform:"translateY(0)"},{transform:"translateY(-.35em) rotate(-4deg)"},{transform:"translateY(.15em) rotate(3deg)"},{transform:"translateY(0)"}],{duration:900,delay:i*90,iterations:2,easing:"ease-in-out"})); drift(["🏄"],1,{y:[72,74],dur:[3000,3000],size:[80,80]}); drift(["🌊"],6,{y:[80,88],dur:[3000,4000]}); }],
+  ["agile", /\bagile\b/i, () => words().forEach((w,i)=>anim(w,[{transform:"translateY(0)"},{transform:"translateY(-.6em) scale(1.05,0.95)",offset:.4},{transform:"translateY(0) scale(1.1,.85)",offset:.7},{transform:"translateY(0)"}],{duration:600,delay:i*70,iterations:2,easing:"ease-out"}))],
+  ["disrupting", /disrupting/i, () => { q.classList.add("glitch"); const f=[...Array(12)].map(()=>({transform:`translate(${rand(-20,20)}px,${rand(-6,6)}px) skewX(${rand(-15,15)}deg)`,clipPath:`inset(${rand(0,60)}% 0 ${rand(0,40)}% 0)`})); f.push({transform:"none",clipPath:"inset(0 0 0 0)"});
+      anim(q,f,{duration:800,easing:"steps(13)"}).finished.then(()=>q.classList.remove("glitch")); }],
+  ["stretch", /\bstretch\b/i, () => anim(q,[{transform:"scaleX(1)"},{transform:"scaleX(1.7) scaleY(.85)",offset:.4},{transform:"scaleX(.9)",offset:.7},{transform:"scaleX(1)"}],{duration:1500,easing:"cubic-bezier(.3,1.5,.5,1)"})],
+  ["irrelevant", /irrelevant/i, () => anim(q,[{transform:"scale(1)"},{transform:"scale(.12)",offset:.3},{transform:"scale(.12)",offset:.8},{transform:"scale(1)"}],{duration:2600,easing:"cubic-bezier(.6,0,.3,1.3)"})],
+  ["highlighted", /highlighted/i, () => q.classList.add("hl")],
+  ["all green", /all green|supergreen|\bverde\b/i, () => { paint("#2ee59d",innerWidth/2,innerHeight/2); rain(["✅","🟢","📈"],16); later(1800,()=>paint(PALETTE[Q[idx].n%PALETTE.length],innerWidth/2,innerHeight/2)); }],
+  ["bollino rosso", /bollino rosso/i, () => { const s=document.createElement("span"); s.className="sticker"; s.textContent="!!"; q.appendChild(s); anim(s,[{transform:"scale(3) rotate(-30deg)",opacity:0},{transform:"scale(1) rotate(14deg)",opacity:1}],{duration:500,easing:"cubic-bezier(.3,1.6,.5,1)"}); }],
+  ["vacation", /vacation/i, () => rain(["🏖️","🍹","🌴","😎"],24)],
+  ["radar", /radar/i, () => { for(let i=0;i<4;i++){ const e=spawn("",{}); e.className="ring"; anim(e,[{transform:"scale(.2)",opacity:1},{transform:"scale(9)",opacity:0}],{duration:2000,delay:i*450,easing:"ease-out",fill:"backwards"}).finished.then(()=>e.remove()); } }],
+  ["mobail", /mobail/i, () => rain(["📱","📲"],26)],
+  ["under one roof", /under one roof/i, () => { big("🏠",2000); anim(q,[{transform:"scale(1)"},{transform:"scale(.85)",offset:.3},{transform:"scale(.85)",offset:.8},{transform:"scale(1)"}],{duration:2000}); }],
+  ["digital divide", /digital divide/i, () => { const ws=words(), h=Math.ceil(ws.length/2); ws.forEach((w,i)=>anim(w,[{transform:"none"},{transform:`translateX(${i<h?-25:25}vw)`,offset:.35},{transform:`translateX(${i<h?-25:25}vw)`,offset:.75},{transform:"none"}],{duration:2200,easing:"cubic-bezier(.6,0,.3,1.2)"})); }],
+  ["smart city", /smart city/i, () => drift(["🏙️","🌆","🏢","🚇"],10,{y:[70,82],dur:[4000,6000]})],
+  ["follower", /followers?\b/i, () => drift(["🐑"],9,{queue:true})],
+  ["stay tuned", /stay tuned/i, () => { big("📻",1800); anim(q,[-3,3,-2,2,0].map(r=>({transform:`rotate(${r}deg)`})),{duration:500,iterations:3}); }],
+  ["lean", /\blean\b/i, () => anim(q,[{transform:"rotate(0)"},{transform:"rotate(-9deg) translateX(-2vw)",offset:.3},{transform:"rotate(-9deg) translateX(-2vw)",offset:.8},{transform:"rotate(0)"}],{duration:2000,easing:"cubic-bezier(.4,1.5,.5,1)"})],
+  ["misunderstood", /misunderstood/i, () => anim(q,[{transform:"perspective(900px) rotateY(0)"},{transform:"perspective(900px) rotateY(180deg)",offset:.3},{transform:"perspective(900px) rotateY(180deg)",offset:.75},{transform:"perspective(900px) rotateY(360deg)"}],{duration:2600,easing:"ease-in-out"})],
+  ["escalation", /escalation/i, () => words().forEach((w,i)=>anim(w,[{transform:"none"},{transform:`translateY(${-i*.28}em)`,offset:.4},{transform:`translateY(${-i*.28}em)`,offset:.75},{transform:"none"}],{duration:2200,delay:i*40,easing:"cubic-bezier(.3,1.4,.5,1)"}))],
+  ["ramp up", /ramp up/i, () => words().forEach((w,i)=>anim(w,[{transform:"none"},{transform:`scale(${1+i*.08}) translateY(${-i*2}px)`,offset:.4},{transform:`scale(${1+i*.08}) translateY(${-i*2}px)`,offset:.75},{transform:"none"}],{duration:2000,easing:"ease-in-out"}))],
+  ["fluffy", /fluffy/i, () => { anim(q,[{filter:"blur(0)",transform:"scale(1)"},{filter:"blur(10px)",transform:"scale(1.06)",offset:.3},{filter:"blur(10px)",transform:"scale(1.06)",offset:.75},{filter:"blur(0)",transform:"scale(1)"}],{duration:2400}); drift(["🍞","☁️"],6,{y:[20,70]}); }],
+  ["from scratch", /from scratch/i, () => { anim(q,[{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 100% 0 0)",offset:.3},{clipPath:"inset(0 0 0 0)"}],{duration:2200,easing:"steps(24)"}); rain(["🌾","🌾","🥚","🧈"],18); }],
+];
+$("et").textContent = EGGS.length;
+$("ec").textContent = [...found].filter(id=>EGGS.some(e=>e[0]===id)).length;
+
+function runEggs(t){
+  const hits = EGGS.filter(e=>e[1].test(t));
+  hits.forEach(([id,,fn],i) => later(i*1500, () => {
+    if(!reduce) fn();
+    if(!found.has(id)){ found.add(id); store.set("pg-eggs",[...found]); $("ec").textContent=found.size;
+      const p=$("eggs"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); toast(`🥐 sfornato: ${id}`);
+      if(found.size===EGGS.length) later(1600,()=>{ toast("🧺 infornata completa"); rain(["🥖","🥐","🥯","🍞","🥨"],50); }); }
+  }));
+}
+
+/* ---------- colore di sfondo con wipe circolare ---------- */
+function paint(color,x,y){
+  if(reduce){ document.body.style.background=color; return; }
+  const w=document.createElement("div"); w.className="wipe"; w.style.background=color; document.body.appendChild(w);
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  w.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${r}px at ${x}px ${y}px)`}],{duration:750,easing:"cubic-bezier(.7,0,.2,1)"})
+   .finished.then(()=>{ document.body.style.background=color; w.remove(); });
+}
+
+/* ---------- render frase ---------- */
+function setText(t){
+  const s=t.trim(); q.style.setProperty("--k", s.length<=25?1.15: s.length<=45?1: s.length<=70?.84: s.length<=100?.7:.58);
+  q.className=""; q.innerHTML="";
+  const span=document.createElement("span"); span.className="t";
+  s.split(/(\s+)/).forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)) span.append(p); else { const w=document.createElement("span"); w.className="w"; w.textContent=p; span.append(w); } });
+  q.append(span);
+}
+
+const ACH = {10:"🍞 garzone di bottega",50:"🥖 fornaio",150:"🥐 capo forno"};
+async function go(i, dir=1, origin){
+  const my=++token; idx=(i+L)%L; const {n,t}=Q[idx];
+  extras.forEach(e=>e.remove()); extras=[]; stopVoice();
+  q.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  if(q.textContent) await anim(q,[{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:`translateY(28vh) rotate(${-dir*3}deg) scaleY(.9)`,filter:"blur(4px)"}],{duration:240,easing:"cubic-bezier(.6,0,.9,.5)"}).finished.catch(()=>{});
+  if(my!==token) return;
+  const o=origin||{x:dir>0?innerWidth:dir<0?0:innerWidth/2,y:innerHeight/2};
+  paint(PALETTE[n%PALETTE.length],o.x,o.y);
+  setText(t);
+  const ws=words(), step=Math.min(32,700/ws.length);
+  anim(q,[{transform:"translateY(45vh) scaleY(.85)",opacity:0},{transform:"translateY(-7vh) rotate(-1.5deg)",opacity:1,offset:.45},{transform:"translateY(1.5vh) scaleY(.97)",offset:.75},{transform:"none",opacity:1}],{duration:820,easing:"cubic-bezier(.2,.9,.3,1)"});
+  ws.forEach((w,k)=>anim(w,[{opacity:0,transform:"translateY(.7em) rotate(5deg) scale(.85)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:650,delay:k*step,easing:"cubic-bezier(.2,1.3,.35,1)",fill:"backwards"}));
+  const nm=$("num"); nm.textContent=pad(n); anim(nm,[{transform:`translateY(40%)`,opacity:0},{transform:"none",opacity:1}],{duration:700,easing:"cubic-bezier(.2,1.2,.3,1)"});
+  $("pos").textContent=`#${pad(n)}`; $("bar").style.width=((idx+1)/L*100)+"%";
+  try{ history.replaceState(null,"","#"+n); }catch{}
+  document.title=`#${n} · panegirici · il pane quotidiano del management`;
+  if(!seen.has(n)){ seen.add(n); store.set("pg-seen",[...seen]); if(ACH[seen.size]){ const m=ACH[seen.size]; setTimeout(()=>toast(m),1200); } if(seen.size===L) setTimeout(()=>{toast("🧑‍🍳 maestro panettiere");rain(["🥖","🥐","🧑‍🍳","🍞"],40);}); }
+  later(ws.length*step+450, ()=>runEggs(t));
+  if(ceo) later(300, say);
+}
+const next=o=>go(idx+1,1,o), prev=o=>go(idx-1,-1,o);
+const random=o=>{ let j; do j=Math.floor(Math.random()*L); while(j===idx&&L>1); go(j,0,o); };
+const at=e=>{ const r=e.currentTarget.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; };
+
+/* ---------- toast ---------- */
+let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2200); }
+
+/* ---------- azioni ---------- */
+/* voce: clip pre-generate (voce/NNN.mp3, Kokoro "im_nicola", maschile).
+   Se mancano, ripiego sulla sintesi del browser scegliendo la voce italiana maschile migliore. */
+const player=new Audio(); player.preload="none";
+function stopVoice(){ player.pause(); if("speechSynthesis" in window) speechSynthesis.cancel(); }
+function browserVoice(text){
+  if(!("speechSynthesis" in window)) return toast("🔇 voce non disponibile");
+  const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));
+  const score=v=>(/natural|online|neural|premium|enhanced/i.test(v.name)?10:0)+(/diego|giuseppe|benigno|calimero|cataldo|gianni|lisandro|rinaldo|luca|cosimo|paolo|male/i.test(v.name)?5:0);
+  const u=new SpeechSynthesisUtterance(text); u.lang="it-IT"; u.rate=.95;
+  const v=vs.sort((a,b)=>score(b)-score(a))[0]; if(v) u.voice=v; speechSynthesis.speak(u);
+}
+function say(){
+  const {n,t}=Q[idx]; stopVoice();
+  player.src=`voce/${pad(n)}.mp3`;
+  player.onerror=()=>browserVoice(t.trim());
+  player.play()?.catch?.(err=>{ if(err.name!=="AbortError") browserVoice(t.trim()); });
+}
+async function copy(){
+  const {n,t}=Q[idx], txt=`“${t.trim()}” #${n}\n${location.href.split("#")[0]}#${n}`;
+  try{ await navigator.clipboard.writeText(txt); toast("📋 copiata"); }catch{ toast("📋 copia non riuscita"); }
+}
+let hinted=store.get("pg-hint",false); if(hinted) $("hint").classList.add("gone");
+const unhint=()=>{ if(!hinted){ hinted=true; store.set("pg-hint",true); $("hint").classList.add("gone"); } };
+$("next").onclick=e=>{unhint();next(at(e))}; $("prev").onclick=e=>{unhint();prev(at(e))}; $("rnd").onclick=e=>{unhint();random(at(e))};
+$("logo").onclick=e=>random(at(e)); $("say").onclick=say; $("cp").onclick=copy;
+stage.addEventListener("click",e=>{ if(Date.now()-swiped<400) return; unhint(); next({x:e.clientX,y:e.clientY}); });
+
+/* swipe */
+let sx=null, swiped=0;
+stage.addEventListener("pointerdown",e=>{sx=e.clientX});
+stage.addEventListener("pointerup",e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>60){ swiped=Date.now(); unhint(); dx<0?next():prev(); } });
+
+/* parallax leggero */
+if(!reduce && matchMedia("(pointer:fine)").matches){
+  let tx=0,ty=0,cx=0,cy=0;
+  addEventListener("pointermove",e=>{ tx=(e.clientX/innerWidth-.5); ty=(e.clientY/innerHeight-.5); });
+  (function loop(){ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; stage.style.transform=`translate(${cx*-18}px,${cy*-12}px)`; $("num").style.transform=`translate(${cx*30}px,${cy*20}px)`; requestAnimationFrame(loop); })();
+}
+
+/* ---------- archivio ---------- */
+const arch=$("arch"), grid=$("grid"), s=$("s");
+const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘`]/g,"'").toLowerCase();
+function drawGrid(){
+  const f=norm(s.value.trim()), res=Q.filter(x=>!f||(/^\d+$/.test(f)?String(x.n)===f:norm(x.t).includes(f)));
+  grid.innerHTML="";
+  if(!res.length){ grid.innerHTML=`<div class="none">nessun match. non lo vediamo nel radar screening 📡</div>`; return; }
+  const frag=document.createDocumentFragment();
+  res.forEach((x,k)=>{ const b=document.createElement("button"); b.className="card"; b.style.background=PALETTE[x.n%PALETTE.length]; b.style.setProperty("--i",Math.min(k,30));
+    const eg=EGGS.some(e=>found.has(e[0])&&e[1].test(x.t));
+    b.innerHTML=`<small><span>#${pad(x.n)}</span><span>${eg?"🥐":""}</span></small>`; b.append(x.t.trim());
+    b.onclick=e=>{ closeArch(); go(Q.indexOf(x),0,{x:e.clientX,y:e.clientY}); }; frag.append(b); });
+  grid.append(frag);
+}
+function openArch(){ drawGrid(); arch.classList.add("open"); arch.setAttribute("aria-hidden","false"); setTimeout(()=>s.focus(),300); }
+function closeArch(){ arch.classList.remove("open"); arch.setAttribute("aria-hidden","true"); s.blur(); }
+let st; s.addEventListener("input",()=>{clearTimeout(st);st=setTimeout(drawGrid,120)});
+$("arc").onclick=openArch; $("cls").onclick=closeArch;
+
+/* ---------- tastiera + easter egg globali ---------- */
+let buf="", ki=0, ceo=false, lt=null, lastKey=0;
+const KONAMI=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  ki = e.key===KONAMI[ki] ? ki+1 : (e.key===KONAMI[0]?1:0);
+  if(ki===KONAMI.length){ ki=0; ceo=!ceo; $("say").classList.toggle("on",ceo); toast(ceo?"👔 CEO mode: ogni frase letta ad alta voce":"👔 CEO mode off"); if(ceo){ rain(["👔","💼","📊"],30); say(); } else stopVoice(); return; }
+  buf=(buf+e.key.toLowerCase()).slice(-12);
+  if(/pane$/.test(buf)){ buf=""; rain(["🥖","🥐","🥯","🍞","🥨","🥪"],60); toast("🥖 pane fresco"); return; }
+  if(/synergy$|sinergia$/.test(buf)){ buf=""; const j=Q.findIndex(x=>/sinergi/i.test(x.t)); if(j>=0){ closeArch(); toast("🤝 sinergia trovata"); go(j,0); later(900,()=>burst(["🤝","🔗","✨"],30)); } return; }
+  if(arch.classList.contains("open")){ if(e.key==="Escape") closeArch(); return; }
+  const k=e.key;
+  if(e.target.closest?.("button,input")&&(k===" "||k==="Enter")) return;
+  if(k==="ArrowRight"||k===" "||k==="Enter"&&e.target===document.body){ e.preventDefault(); unhint(); next(); }
+  else if(k==="ArrowLeft"){ unhint(); prev(); }
+  else if(k==="/"){ e.preventDefault(); openArch(); }
+  else if(/^[a-z]$/i.test(k)){
+    /* scorciatoie a lettera singola: attese 350ms, annullate se si sta digitando una parola (es. "pane") */
+    clearTimeout(lt); const act={r:random,c:copy,s:say,a:openArch}[k.toLowerCase()];
+    lt = (Date.now()-lastKey<350) ? null : act && setTimeout(()=>{ if(!arch.classList.contains("open")) act(); },350);
+    lastKey=Date.now();
+  }
+});
+
+/* inattività */
+let idle; const poke=()=>{ clearTimeout(idle); idle=setTimeout(()=>toast("🍞 qui il pane si raffredda…"),45000); };
+["pointermove","keydown","click"].forEach(ev=>addEventListener(ev,poke)); poke();
+
+/* avvio: hash #n, altrimenti frase del giorno */
+const h=+location.hash.slice(1), hi=Q.findIndex(x=>x.n===h);
+document.body.style.background=PALETTE[Q[hi>=0?hi:0].n%PALETTE.length];
+go(hi>=0?hi:Math.floor(Date.now()/864e5)%L,0);
+addEventListener("hashchange",()=>{ const n=+location.hash.slice(1), j=Q.findIndex(x=>x.n===n); if(j>=0&&j!==idx) go(j,0); });
+})();
+</script>
+</body>
+</html>
